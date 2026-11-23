@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowRight, Clock, Home, Search, Users } from 'lucide-react';
-import { HERO_IMAGE, ScreenId, ViewportMode } from '../data/mockupsData';
-import { EngineTag, SafeMedia } from '../components/MockupChrome';
+import { heroImage } from '../api/presentation';
+import type { ScreenId, ViewportMode } from '../uiTypes';
+import { EngineTag, SafeMedia } from '../components/AppChrome';
 
 interface InicioScreenProps {
   viewport: ViewportMode;
@@ -73,8 +74,9 @@ export const InicioScreen: React.FC<InicioScreenProps> = ({ viewport, onNavigate
 
         <div className={`${isMobile ? 'h-56' : 'col-span-6 min-h-[360px]'} rounded-2xl overflow-hidden border border-[#E2E8F0] bg-slate-100`}>
           <SafeMedia
-            src={HERO_IMAGE}
+            src={heroImage}
             alt="Costa y montañas mexicanas al atardecer representando destinos de TravelNoSQL"
+            loading="eager"
             className="w-full h-full object-cover"
           />
         </div>

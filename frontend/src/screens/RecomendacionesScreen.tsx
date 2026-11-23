@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, Heart, Info, Search, UserCheck, Users, Utensils } from 'lucide-react';
 import { getNetwork, getRecommendations, getRestaurants } from '../api/client';
 import type { NetworkResponse, Restaurant, RestaurantRecommendationResponse } from '../api/types';
-import { EngineTag, StateFeedback } from '../components/MockupChrome';
-import type { UiStateMode, ViewportMode } from '../data/mockupsData';
+import { EngineTag, StateFeedback } from '../components/AppChrome';
+import type { ViewportMode } from '../uiTypes';
 
-interface Props { viewport: ViewportMode; uiState: UiStateMode; onChangeUiState: (state: UiStateMode) => void }
+interface Props { viewport: ViewportMode }
 const DEMO_USER_ID = 'user-001';
 type RequestState = 'loading' | 'success' | 'error';
 

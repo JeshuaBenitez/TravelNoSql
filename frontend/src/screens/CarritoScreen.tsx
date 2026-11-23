@@ -3,13 +3,11 @@ import { Clock, Info, Trash2 } from 'lucide-react';
 import { clearCart, getCart, removeCartItem } from '../api/client';
 import { accommodationImage } from '../api/presentation';
 import type { CartResponse } from '../api/types';
-import { EngineTag, SafeMedia, StateFeedback } from '../components/MockupChrome';
-import type { ScreenId, UiStateMode, ViewportMode } from '../data/mockupsData';
+import { EngineTag, SafeMedia, StateFeedback } from '../components/AppChrome';
+import type { ScreenId, ViewportMode } from '../uiTypes';
 
 interface Props {
   viewport: ViewportMode;
-  uiState: UiStateMode;
-  onChangeUiState: (state: UiStateMode) => void;
   onNavigate: (screen: ScreenId) => void;
   onShowToast: (message: string) => void;
 }
@@ -23,6 +21,8 @@ export const CarritoScreen = ({ viewport, onNavigate, onShowToast }: Props) => {
   const [state, setState] = useState<RequestState>('loading');
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const [pendingItemId, setPendingItemId] = useState<string | null>(null);
+  const cartUpdatedAt = response?.cart.updatedAt;
+  const hasActiveTtl = (response?.ttlSeconds ?? 0) > 0;
 
   const loadCart = async () => {
     setState('loading');
@@ -32,10 +32,10 @@ export const CarritoScreen = ({ viewport, onNavigate, onShowToast }: Props) => {
 
   useEffect(() => { void loadCart(); }, []);
   useEffect(() => {
-    if (!response || response.ttlSeconds <= 0) return;
-    const timer = window.setInterval(() => setResponse((current) => current ? { ...current, ttlSeconds: Math.max(0, current.ttlSeconds - 1) } : current), 1000);
+    if (!hasActiveTtl) return;
+    const timer = window.setInterval(() => setResponse((current) => current && current.ttlSeconds > 0 ? { ...current, ttlSeconds: current.ttlSeconds - 1 } : current), 1000);
     return () => window.clearInterval(timer);
-  }, [response?.cart.updatedAt]);
+  }, [cartUpdatedAt, hasActiveTtl]);
 
   const handleRemoveItem = async (itemId: string) => {
     setPendingItemId(itemId);

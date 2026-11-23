@@ -3,14 +3,12 @@ import { ArrowLeft, Calendar, Check, Users } from 'lucide-react';
 import { addCartItem, getAccommodation } from '../api/client';
 import { accommodationImage, extrasLabels, typeLabel } from '../api/presentation';
 import type { Accommodation } from '../api/types';
-import { EngineTag, SafeMedia, StateFeedback } from '../components/MockupChrome';
-import type { ScreenId, UiStateMode, ViewportMode } from '../data/mockupsData';
+import { EngineTag, SafeMedia, StateFeedback } from '../components/AppChrome';
+import type { ScreenId, ViewportMode } from '../uiTypes';
 
 interface Props {
   viewport: ViewportMode;
-  uiState: UiStateMode;
   accommodationId: string;
-  onChangeUiState: (state: UiStateMode) => void;
   onNavigate: (screen: ScreenId) => void;
   onShowToast: (message: string) => void;
 }

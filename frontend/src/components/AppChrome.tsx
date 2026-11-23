@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   X,
 } from 'lucide-react';
-import { ScreenId, UiStateMode, ViewportMode } from '../data/mockupsData';
+import type { ScreenId, UiStateMode, ViewportMode } from '../uiTypes';
 
 interface ChromeProps {
   activeScreen: ScreenId;
@@ -216,7 +216,8 @@ export const SafeMedia: React.FC<{
   src: string;
   alt: string;
   className?: string;
-}> = ({ src, alt, className = '' }) => {
+  loading?: 'eager' | 'lazy';
+}> = ({ src, alt, className = '', loading = 'lazy' }) => {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -236,6 +237,8 @@ export const SafeMedia: React.FC<{
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
@@ -349,7 +352,7 @@ export const AccessibleToast: React.FC<{
   </div>
 );
 
-export const MockupFooter: React.FC<{
+export const AppFooter: React.FC<{
   onNavigate: (screen: ScreenId) => void;
   viewport: ViewportMode;
 }> = ({ onNavigate, viewport }) => (

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { AccessibleToast, DemoBanner, MockupFooter, TopNavbar } from './components/MockupChrome';
+import { AccessibleToast, AppFooter, DemoBanner, TopNavbar } from './components/AppChrome';
 import { getCart } from './api/client';
-import { ScreenId, ViewportMode } from './data/mockupsData';
+import type { ScreenId, ViewportMode } from './uiTypes';
 import { AlojamientosScreen } from './screens/AlojamientosScreen';
 import { CarritoScreen } from './screens/CarritoScreen';
 import { DetalleAlojamientoScreen } from './screens/DetalleAlojamientoScreen';
@@ -38,7 +38,7 @@ function DetailRoute({ viewport, onNavigate, onShowToast }: {
   onShowToast: (message: string) => void;
 }) {
   const { id = 'acc-001' } = useParams();
-  return <DetalleAlojamientoScreen viewport={viewport} uiState="normal" accommodationId={id} onChangeUiState={() => undefined} onNavigate={onNavigate} onShowToast={onShowToast} />;
+  return <DetalleAlojamientoScreen viewport={viewport} accommodationId={id} onNavigate={onNavigate} onShowToast={onShowToast} />;
 }
 
 export default function App() {
@@ -80,14 +80,14 @@ export default function App() {
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<InicioScreen viewport={viewport} onNavigate={handleNavigate} />} />
-          <Route path="/alojamientos" element={<AlojamientosScreen viewport={viewport} uiState="normal" onChangeUiState={() => undefined} onNavigate={handleNavigate} />} />
+          <Route path="/alojamientos" element={<AlojamientosScreen viewport={viewport} onNavigate={handleNavigate} />} />
           <Route path="/alojamientos/:id" element={<DetailRoute viewport={viewport} onNavigate={handleNavigate} onShowToast={setToastMessage} />} />
-          <Route path="/recomendaciones" element={<RecomendacionesScreen viewport={viewport} uiState="normal" onChangeUiState={() => undefined} />} />
-          <Route path="/carrito" element={<CarritoScreen viewport={viewport} uiState="normal" onChangeUiState={() => undefined} onNavigate={handleNavigate} onShowToast={setToastMessage} />} />
+          <Route path="/recomendaciones" element={<RecomendacionesScreen viewport={viewport} />} />
+          <Route path="/carrito" element={<CarritoScreen viewport={viewport} onNavigate={handleNavigate} onShowToast={setToastMessage} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
-      <MockupFooter onNavigate={handleNavigate} viewport={viewport} />
+      <AppFooter onNavigate={handleNavigate} viewport={viewport} />
       {toastMessage ? <AccessibleToast message={toastMessage} onClose={() => setToastMessage(null)} /> : null}
     </div>
   );

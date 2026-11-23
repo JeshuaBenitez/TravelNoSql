@@ -3,13 +3,11 @@ import { ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucid
 import { getAccommodations } from '../api/client';
 import { accommodationImage, extrasLabels, typeLabel } from '../api/presentation';
 import type { Accommodation, AccommodationListResponse } from '../api/types';
-import { EngineTag, SafeMedia, StateFeedback } from '../components/MockupChrome';
-import type { ScreenId, UiStateMode, ViewportMode } from '../data/mockupsData';
+import { EngineTag, SafeMedia, StateFeedback } from '../components/AppChrome';
+import type { ScreenId, ViewportMode } from '../uiTypes';
 
 interface Props {
   viewport: ViewportMode;
-  uiState: UiStateMode;
-  onChangeUiState: (state: UiStateMode) => void;
   onNavigate: (screen: ScreenId, accommodationId?: string) => void;
 }
 
