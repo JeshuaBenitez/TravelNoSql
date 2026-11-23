@@ -35,7 +35,18 @@ npm test
 npm run build
 ```
 
-Las imágenes fijadas son `mongo:8.0.5`, `neo4j:5.26.4-community`, `valkey/valkey:8.0.2-alpine` y Node 24 Alpine para las aplicaciones. La interfaz actual es un esqueleto técnico deliberado; se reemplazará con los mockups aprobados durante la Fase 2.
+Las imágenes fijadas son `mongo:8.0.5`, `neo4j:5.26.4-community`, `valkey/valkey:8.0.2-alpine` y Node 24 Alpine para las aplicaciones.
+
+## Frontend integrado
+
+El frontend implementa el sistema visual aprobado de Google AI Studio mediante componentes React reutilizables, rutas reales y estados de carga, error y vacío conectados a la API. No incluye controles internos del visor de mockups ni las páginas opcionales de Arquitectura y Sistema visual.
+
+- `/alojamientos` consulta filtros y paginación de MongoDB.
+- `/alojamientos/:id` consulta el detalle y agrega una estancia al carrito temporal.
+- `/recomendaciones` obtiene restaurantes, red social y recomendaciones de segundo grado desde Neo4j.
+- `/carrito` consulta el TTL, elimina elementos por `itemId` y permite vaciar la clave de Valkey.
+
+Las imágenes esenciales están incluidas localmente; las pantallas no dependen de recursos externos.
 
 ## Apagado
 
