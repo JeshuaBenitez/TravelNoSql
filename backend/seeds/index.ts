@@ -20,9 +20,10 @@ try {
     await session.run('CREATE CONSTRAINT restaurant_id IF NOT EXISTS FOR (r:Restaurant) REQUIRE r.id IS UNIQUE');
     await session.run('UNWIND $users AS user MERGE (u:User {id: user.id}) SET u.name = user.name', { users });
     await session.run('UNWIND $restaurants AS restaurant MERGE (r:Restaurant {id: restaurant.id}) SET r.name = restaurant.name, r.city = restaurant.city, r.cuisine = restaurant.cuisine', { restaurants });
-    await session.run(`MATCH (u:User)-[rel:FOLLOWS|LIKES]->() DELETE rel
-      WITH 1 AS ignored
-      UNWIND $follows AS pair MATCH (from:User {id: pair[0]}), (to:User {id: pair[1]}) MERGE (from)-[:FOLLOWS]->(to)`, { follows: [['user-001','user-002'],['user-002','user-001'],['user-001','user-003'],['user-003','user-001'],['user-002','user-004'],['user-004','user-002'],['user-003','user-004'],['user-004','user-003'],['user-002','user-005'],['user-005','user-002']] });
+    await session.run('MATCH (:User)-[rel:FOLLOWS|LIKES]->() DELETE rel');
+    await session.run(`UNWIND $follows AS pair
+      MATCH (from:User {id: pair[0]}), (to:User {id: pair[1]})
+      MERGE (from)-[:FOLLOWS]->(to)`, { follows: [['user-001','user-002'],['user-002','user-001'],['user-001','user-003'],['user-003','user-001'],['user-002','user-004'],['user-004','user-002'],['user-003','user-004'],['user-004','user-003'],['user-002','user-005'],['user-005','user-002']] });
     await session.run('MATCH (c:User {id: $userId}), (r:Restaurant {id: $restaurantId}) MERGE (c)-[:LIKES]->(r)', { userId: 'user-004', restaurantId: 'rest-001' });
   } finally { await session.close(); }
   console.log(`Seed complete using ${config.mongoUri}`);
