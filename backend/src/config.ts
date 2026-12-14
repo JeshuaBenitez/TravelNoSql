@@ -19,7 +19,10 @@ export async function connectDependencies(): Promise<Dependencies> {
   await mongo.connect();
   const graph = neo4j.driver(config.neo4jUri, neo4j.auth.basic(config.neo4jUsername, config.neo4jPassword));
   await graph.verifyConnectivity();
-  const valkey = createClient({ url: config.valkeyUrl });
+  const valkey = createClient({ url: config.valkeyUrl, disableOfflineQueue: true });
+  // node-redis emite errores también durante la reconexión; sin un listener
+  // Node termina el proceso ante una desconexión temporal de Valkey.
+  valkey.on('error', (error) => console.error('Valkey connection error:', error.message));
   await valkey.connect();
   return { mongo, neo4j: graph, valkey };
 }
