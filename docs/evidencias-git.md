@@ -12,6 +12,6 @@ Se prepararon las siguientes ramas locales sin modificar `main`:
 - `feat/escenario-clave-valor`: carrito y TTL conectados a Valkey (`4ad46b8`).
 - `feat/integracion-mockups`: composición y verificación conjunta de las tres ramas.
 
-El repositorio local no tiene remoto configurado, por lo que no es posible crear URLs de Pull Request desde este entorno. Los PR y sus revisiones auténticas quedan pendientes de publicar las ramas; no se registran aprobaciones simuladas.
+Las ramas se publican en el repositorio de GitHub del proyecto. Los Pull Requests requieren una revisión auténtica antes de su integración; no se registran aprobaciones simuladas. La rama de integración reúne los escenarios para facilitar la comprobación conjunta.
 
 Validaciones ejecutadas en la rama de integración: `npm run lint`, `npm run build`, `npm test`, rutas HTTP del frontend, seed idempotente, filtros/detalle de alojamientos, recomendación `user-001` + `rest-001`, deduplicación con `connectedVia`, y ciclo de alta/eliminación del carrito con TTL.
