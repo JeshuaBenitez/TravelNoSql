@@ -27,7 +27,7 @@ Docker Compose v2 y Docker. Para ejecutar fuera de contenedores se requiere Node
 
 ## Arranque
 
-1. Copiar `.env.example` a `.env` y sustituir la contraseña de demostración de Neo4j si se desea.
+1. Si no existe `.env`, copiar `.env.example` a `.env` y definir una contraseña local de Neo4j. No uses una contraseña reutilizada de otros servicios ni publiques `.env`.
 2. Ejecutar `docker compose up --build -d`.
 3. Cargar datos idempotentes: `docker compose exec backend npm run seed`.
 4. Abrir `http://localhost:5173`. La API queda en `http://localhost:3000/api`.
@@ -37,13 +37,14 @@ Verificar con `docker compose ps` y `curl http://localhost:3000/api/health`.
 ### Instalación paso a paso
 
 ```sh
-cp .env.example .env
+test -e .env || cp .env.example .env
+# Edita .env y establece NEO4J_PASSWORD antes de continuar.
 docker compose up --build -d
 docker compose ps
 docker compose exec backend npm run seed
 ```
 
-El archivo `.env` permite definir `NEO4J_PASSWORD`. Neo4j conserva la contraseña en su volumen persistente; cambiar la variable después de crear el volumen no modifica automáticamente la contraseña existente.
+El archivo `.env` debe definir `NEO4J_PASSWORD`. Neo4j conserva la contraseña en su volumen persistente; cambiar la variable después de crear el volumen no modifica automáticamente la contraseña existente. Cambia la contraseña desde Neo4j antes de actualizar `.env` si necesitas rotarla; no elimines el volumen para cambiarla si contiene datos que deseas conservar.
 
 Detener sin perder datos:
 
