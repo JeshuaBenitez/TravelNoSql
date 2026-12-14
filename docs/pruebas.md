@@ -17,3 +17,9 @@ Para validar la integración visual ejecutar también `npm run build --workspace
 ## Verificación de interfaz posterior
 
 Con Brave en modo automatizado, en tamaños de escritorio (1365 × 900) y móvil (390 × 844), se comprobó el filtro por ciudad, el detalle, el alta y la eliminación de un alojamiento en un carrito de prueba aislado, el contador de expiración, la recomendación de Carmen con dos amigos en común y el estado vacío para Verde Olivo. No se detectaron errores de JavaScript ni desbordamiento horizontal en la pantalla de recomendaciones. Esta prueba no constituye una revisión completa de accesibilidad ni una comparación visual exhaustiva con los mockups.
+
+## Actualización de seguridad y accesibilidad
+
+Después de actualizar los controladores de MongoDB y Zod, `npm audit --omit=dev` no notificó vulnerabilidades. Con bases y volúmenes aislados se ejecutó el seed, se comprobó el arranque de Docker y se repitieron los recorridos de catálogo, carrito y recomendaciones en escritorio y móvil. Se comprobaron errores 404 y 422, así como los estados de carga y error de la interfaz.
+
+Tras oscurecer los botones de inicio y detalle, el análisis automatizado axe de reglas WCAG 2 A/AA y 2.1 A/AA no reportó infracciones en las cinco rutas principales en escritorio y móvil. Esta prueba no garantiza accesibilidad completa; quedan pendientes una revisión manual exhaustiva y pruebas con tecnologías de asistencia.

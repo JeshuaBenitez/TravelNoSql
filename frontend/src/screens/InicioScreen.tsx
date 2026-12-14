@@ -51,7 +51,7 @@ export const InicioScreen: React.FC<InicioScreenProps> = ({ viewport, onNavigate
             <button
               type="button"
               onClick={() => onNavigate('alojamientos')}
-              className="px-5 py-2.5 rounded-lg bg-[#E07A5F] hover:bg-[#C8644B] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2"
+              className="px-5 py-2.5 rounded-lg bg-[#A8432C] hover:bg-[#8D3521] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2"
             >
               <span>Explorar alojamientos</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
